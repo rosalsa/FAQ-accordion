@@ -1,0 +1,117 @@
+:root {
+  --white: hsl(0, 100%, 100%);
+  --light-purple: hsl(275, 100%, 97%);
+  --grayish-purple: hsl(292, 16%, 49%);
+  --dark-purple: hsl(292, 42%, 14%);
+  --accent-pink: hsl(281, 83%, 54%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px; /* */
+  background-color: var(--light-purple);
+  background-image: url('./assets/images/background-pattern-desktop.svg');
+  background-repeat: no-repeat;
+  background-size: 100% 320px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+/* Card Container */
+.faq-card {
+  background-color: var(--white);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+}
+
+.faq-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.faq-header h1 {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--dark-purple);
+}
+
+/* Accordion Styles */
+details {
+  border-bottom: 1px solid var(--light-purple);
+}
+
+details:last-of-type {
+  border-bottom: none;
+}
+
+summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  font-weight: 600;
+  color: var(--dark-purple);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+summary:hover {
+  color: var(--accent-pink);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Toggle Icon Logic */
+summary .icon {
+  width: 30px;
+  height: 30px;
+  background-image: url('./assets/images/icon-plus.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+details[open] summary .icon {
+  background-image: url('./assets/images/icon-minus.svg');
+}
+
+p {
+  color: var(--grayish-purple);
+  line-height: 1.5;
+  padding-bottom: 24px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 375px) {
+  body {
+    background-image: url('./assets/images/background-pattern-mobile.svg');
+  }
+  
+  .faq-card {
+    padding: 24px;
+  }
+
+  .faq-header h1 {
+    font-size: 32px;
+  }
+}
+
+.attribution { margin-top: 24px; font-size: 11px; text-align: center; }
+.attribution a { color: hsl(228, 45%, 44%); }
